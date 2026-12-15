@@ -1,4 +1,5 @@
-﻿using DeliveryPlatform.Application.src.Abstractions.Repositoty;
+﻿using DeliveryPlatform.Application.src.Abstractions.Notifications;
+using DeliveryPlatform.Application.src.Abstractions.Repositoty;
 using DeliveryPlatform.Application.src.Abstractions.Security;
 using DeliveryPlatform.Domain.src.Entity;
 using MediatR;
@@ -10,6 +11,7 @@ namespace DeliveryPlatform.Application.src.Features.Order.Create;
 
 public class CreateOrderHandler:IRequestHandler<CreateOrderCommand, CreateOrderResponse>
 {
+    private readonly IOrderNotificationService _notificationService;
     private readonly IBranchRepository _branchRepository;
     private readonly IProductRepository _productRepository;
     private readonly IInventoryRepository _inventoryRepository;
@@ -20,7 +22,7 @@ public class CreateOrderHandler:IRequestHandler<CreateOrderCommand, CreateOrderR
 
     private readonly ICurrentUserService _currentUserService;
 
-    public CreateOrderHandler(IBusinessRepository businessRepository,IBranchRepository branchRepository, IProductRepository productRepository, IInventoryRepository inventoryRepository, IOrderRepository orderRepository, IUnitOfWork unitOfWork, ICurrentUserService currentUserService)
+    public CreateOrderHandler(IOrderNotificationService notificationService, IBusinessRepository businessRepository, IBranchRepository branchRepository, IProductRepository productRepository, IInventoryRepository inventoryRepository, IOrderRepository orderRepository, IUnitOfWork unitOfWork, ICurrentUserService currentUserService)
     {
         _branchRepository = branchRepository;
         _productRepository = productRepository;
@@ -28,6 +30,7 @@ public class CreateOrderHandler:IRequestHandler<CreateOrderCommand, CreateOrderR
         _orderRepository = orderRepository;
         _unitOfWork = unitOfWork;
         _businessRepository = businessRepository;
+        _notificationService = notificationService;
         _currentUserService = currentUserService;
     }
 
@@ -140,6 +143,7 @@ public class CreateOrderHandler:IRequestHandler<CreateOrderCommand, CreateOrderR
 
         }, cancellationToken
         );
+        await _notificationService.NotifyNewOrderAsync(business.UserId, order.Id);
 
         return new CreateOrderResponse(
     order.Id,

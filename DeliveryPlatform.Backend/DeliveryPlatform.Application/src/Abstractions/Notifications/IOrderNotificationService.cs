@@ -10,4 +10,5 @@ public interface IOrderNotificationService
      Guid userId,
      Guid orderId,
      string newStatus);
+    Task NotifyNewOrderAsync(Guid businessOwnerId, Guid orderId);
 }
