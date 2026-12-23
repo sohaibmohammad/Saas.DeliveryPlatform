@@ -11,6 +11,19 @@ public class SignalROrderNotificationService : IOrderNotificationService
     {
         _hubContext = hubContext;
     }
+
+    public async Task NotifyNewOrderAsync(Guid businessOwnerId, Guid orderId)
+    {
+        await _hubContext.Clients
+            .Group($"user-{businessOwnerId}") 
+            .SendAsync("NewOrder", new
+            {
+                OrderId = orderId,
+                Message = "You have received a new order.",
+                CreatedAt = DateTime.UtcNow
+            });
+    }
+
     public async Task NotifyOrderStatusChangedAsync(Guid userId, Guid orderId, string newStatus)
     {
         await _hubContext.Clients
