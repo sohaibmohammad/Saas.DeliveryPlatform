@@ -1,11 +1,14 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
-import { RequireAuth, RoleRedirect } from "./AuthRoutes";
+import { RequireAuth, RequireRole, RoleRedirect } from "./AuthRoutes";
 import LoginPage from "../../features/auth/pages/LoginPage";
 import RegisterPage from "../../features/auth/pages/RegisterPage";
+import CustomerLayout from "../../features/dashboard/components/CustomerLayout";
 import BusinessDashboard from "../../features/dashboard/pages/BusinessDashboard";
 import CustomerDashboard from "../../features/dashboard/pages/CustomerDashboard";
-import { DASHBOARD_PATHS } from "../../utils/roleRouting";
+import Profile from "../../features/dashboard/pages/Profile";
+import Restaurants from "../../features/dashboard/pages/Restaurants";
+import { DASHBOARD_PATHS, USER_ROLES } from "../../utils/roleRouting";
 
 function AppRouter() {
   return (
@@ -17,11 +20,15 @@ function AppRouter() {
         <Route
           path={DASHBOARD_PATHS.Customer}
           element={
-            <RequireAuth>
-              <CustomerDashboard />
-            </RequireAuth>
+            <RequireRole role={USER_ROLES.Customer}>
+              <CustomerLayout />
+            </RequireRole>
           }
-        />
+        >
+          <Route index element={<CustomerDashboard />} />
+          <Route path="restaurants" element={<Restaurants />} />
+          <Route path="profile" element={<Profile />} />
+        </Route>
         <Route
           path={DASHBOARD_PATHS.BusinessOwner}
           element={

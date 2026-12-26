@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 
 import { useAuth } from "../../contexts/AuthContext";
-import { getDashboardPath } from "../../utils/roleRouting";
+import { getDashboardPath, type DashboardRole } from "../../utils/roleRouting";
 
 export function RequireAuth({ children }: { children: ReactNode }) {
   const { isAuthenticated } = useAuth();
@@ -13,6 +13,26 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   }
 
   return <>{children}</>;
+}
+
+export function RequireRole({
+  role,
+  children,
+}: {
+  role: DashboardRole;
+  children: ReactNode;
+}) {
+  const { user } = useAuth();
+
+  return (
+    <RequireAuth>
+      {user?.role === role ? (
+        <>{children}</>
+      ) : (
+        <Navigate to={getDashboardPath(user?.role) ?? "/"} replace />
+      )}
+    </RequireAuth>
+  );
 }
 
 export function RoleRedirect() {
