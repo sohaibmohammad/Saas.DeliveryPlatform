@@ -93,6 +93,8 @@ export function useLoginForm() {
   };
 
   const handleGoogleLogin = async () => {
+    console.log("Google login initiated");
+
     if (authMethod !== null) {
       return;
     }

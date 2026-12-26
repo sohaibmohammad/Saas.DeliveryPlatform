@@ -40,8 +40,13 @@ const authService = {
     );
 
     return response.data;
-  },
-
+  
+},
+async logout(refreshToken: string): Promise<void> {
+  await axiosInstance.post("/Auth/logout", {
+    refreshToken,
+  });
+},
   async loginWithGoogle(data: GoogleLoginRequest): Promise<LoginResponse> {
     const response = await axiosInstance.post<LoginResponse>(
       "/Auth/google/login",

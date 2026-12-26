@@ -118,10 +118,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const registerWithGoogle = (googleIdToken: string): Promise<User> =>
     completeLogin(authService.registerWithGoogle({ googleIdToken }));
 
-  const logout = () => {
+ const logout = async (): Promise<void> => {
+  try {
+    const refreshToken = tokenService.getRefreshToken();
+
+    if (refreshToken) {
+      await authService.logout(refreshToken);
+    }
+  } finally {
     tokenService.removeTokens();
     setUser(null);
-  };
+  }
+};
 
   return (
     <AuthContext.Provider

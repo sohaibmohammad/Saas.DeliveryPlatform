@@ -5,6 +5,8 @@ const GENERIC_ERROR =
 
 interface BackendErrorPayload {
   message?: unknown;
+  title?: unknown;
+  detail?: unknown;
   errors?: unknown;
 }
 
@@ -36,18 +38,27 @@ function extractBackendMessage(data: unknown): string | null {
   }
 
   const payload = data as BackendErrorPayload;
+
   const validationError = extractFirstValidationError(payload.errors);
+
   if (validationError) {
     return validationError;
+  }
+
+  if (typeof payload.detail === "string" && payload.detail.trim()) {
+    return payload.detail;
   }
 
   if (typeof payload.message === "string" && payload.message.trim()) {
     return payload.message;
   }
 
+  if (typeof payload.title === "string" && payload.title.trim()) {
+    return payload.title;
+  }
+
   return null;
 }
-
 export interface LoginErrorMessageOptions {
   preferBackendUnauthorizedMessage?: boolean;
   unauthorizedMessage?: string;
@@ -80,6 +91,8 @@ export function getLoginErrorMessage(
       return options?.unauthorizedMessage ?? "Invalid email or password.";
     case 403:
       return "You do not have permission to sign in.";
+      case 409:
+  return backendMessage ?? "An account with this email already exists.";
     case 500:
     case 502:
     case 503:

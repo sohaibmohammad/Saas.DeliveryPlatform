@@ -95,8 +95,10 @@ export function useRegisterForm() {
     }
 
     setAuthMethod("credentials");
+    var response;
     try {
-      await authService.register(trimmedValues);
+      response=await authService.register(trimmedValues);
+console.log("Register response:", response);
       setFormSuccess("Account created successfully. You can now sign in.");
       setValues(INITIAL_VALUES);
     } catch (error) {
@@ -111,6 +113,8 @@ export function useRegisterForm() {
   };
 
   const handleGoogleRegister = async () => {
+    console.log("tracking");
+    
     if (authMethod !== null) {
       return;
     }
@@ -126,6 +130,7 @@ export function useRegisterForm() {
         unauthorizedMessage: "Google sign-up failed. Please try again.",
       });
     } catch (error) {
+      
       if (error instanceof GoogleSignInError) {
         if (!error.cancelled) {
           setFormError(error.message);
