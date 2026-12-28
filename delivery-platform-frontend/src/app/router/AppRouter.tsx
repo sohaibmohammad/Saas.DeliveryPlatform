@@ -5,8 +5,11 @@ import LoginPage from "../../features/auth/pages/LoginPage";
 import RegisterPage from "../../features/auth/pages/RegisterPage";
 import CustomerLayout from "../../features/dashboard/components/CustomerLayout";
 import BusinessDashboard from "../../features/dashboard/pages/BusinessDashboard";
+import Cart from "../../features/dashboard/pages/Cart";
 import CustomerDashboard from "../../features/dashboard/pages/CustomerDashboard";
+import MyOrders from "../../features/dashboard/pages/MyOrders";
 import Profile from "../../features/dashboard/pages/Profile";
+import RestaurantDetails from "../../features/dashboard/pages/RestaurantDetails";
 import Restaurants from "../../features/dashboard/pages/Restaurants";
 import { DASHBOARD_PATHS, USER_ROLES } from "../../utils/roleRouting";
 
@@ -27,6 +30,9 @@ function AppRouter() {
         >
           <Route index element={<CustomerDashboard />} />
           <Route path="restaurants" element={<Restaurants />} />
+          <Route path="restaurants/:id" element={<RestaurantDetails />} />
+          <Route path="cart" element={<Cart />} />
+          <Route path="orders" element={<MyOrders />} />
           <Route path="profile" element={<Profile />} />
         </Route>
         <Route
