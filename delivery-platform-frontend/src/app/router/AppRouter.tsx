@@ -5,6 +5,7 @@ import LoginPage from "../../features/auth/pages/LoginPage";
 import RegisterPage from "../../features/auth/pages/RegisterPage";
 import CustomerLayout from "../../features/dashboard/components/CustomerLayout";
 import BusinessDashboard from "../../features/dashboard/pages/BusinessDashboard";
+import BusinessProfile from "../../features/dashboard/pages/BusinessProfile";
 import Cart from "../../features/dashboard/pages/Cart";
 import CustomerDashboard from "../../features/dashboard/pages/CustomerDashboard";
 import MyOrders from "../../features/dashboard/pages/MyOrders";
@@ -41,6 +42,14 @@ function AppRouter() {
             <RequireAuth>
               <BusinessDashboard />
             </RequireAuth>
+          }
+        />
+        <Route
+          path={`${DASHBOARD_PATHS.BusinessOwner}/profile`}
+          element={
+            <RequireRole role={USER_ROLES.BusinessOwner}>
+              <BusinessProfile />
+            </RequireRole>
           }
         />
         <Route path="*" element={<Navigate to="/" replace />} />
