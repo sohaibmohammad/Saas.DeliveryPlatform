@@ -5,6 +5,7 @@ import LoginPage from "../../features/auth/pages/LoginPage";
 import RegisterPage from "../../features/auth/pages/RegisterPage";
 import CustomerLayout from "../../features/dashboard/components/CustomerLayout";
 import BusinessLayout from "../../features/dashboard/components/BusinessLayout";
+import Branches from "../../features/dashboard/pages/Branches";
 import BusinessOverview from "../../features/dashboard/pages/BusinessOverview";
 import BusinessPlaceholderPage from "../../features/dashboard/pages/BusinessPlaceholderPage";
 import BusinessProfile from "../../features/dashboard/pages/BusinessProfile";
@@ -15,7 +16,6 @@ import Profile from "../../features/dashboard/pages/Profile";
 import RestaurantDetails from "../../features/dashboard/pages/RestaurantDetails";
 import Restaurants from "../../features/dashboard/pages/Restaurants";
 import {
-  BranchesIcon,
   InventoryIcon,
   PackageIcon,
   ReceiptIcon,
@@ -56,16 +56,7 @@ function AppRouter() {
         >
           <Route index element={<BusinessOverview />} />
           <Route path="profile" element={<BusinessProfile />} />
-          <Route
-            path="branches"
-            element={
-              <BusinessPlaceholderPage
-                title="Branches"
-                description="Manage restaurant locations, service areas, and branch availability."
-                icon={BranchesIcon}
-              />
-            }
-          />
+          <Route path="branches" element={<Branches />} />
           <Route
             path="categories"
             element={

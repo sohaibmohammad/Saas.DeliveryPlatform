@@ -37,7 +37,7 @@ interface SidebarItem {
 const SIDEBAR_ITEMS: SidebarItem[] = [
   { label: "Overview", to: BUSINESS_HOME, icon: GridIcon, end: true },
   { label: "Restaurant Profile", to: BUSINESS_PROFILE, icon: StorefrontIcon },
-  { label: "Branches", to: BUSINESS_BRANCHES, icon: BranchesIcon, soon: true },
+  { label: "Branches", to: BUSINESS_BRANCHES, icon: BranchesIcon },
   { label: "Categories", to: BUSINESS_CATEGORIES, icon: TagIcon, soon: true },
   { label: "Products", to: BUSINESS_PRODUCTS, icon: PackageIcon, soon: true },
   { label: "Inventory", to: BUSINESS_INVENTORY, icon: InventoryIcon, soon: true },
