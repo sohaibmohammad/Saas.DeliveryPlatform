@@ -38,7 +38,7 @@ const SIDEBAR_ITEMS: SidebarItem[] = [
   { label: "Overview", to: BUSINESS_HOME, icon: GridIcon, end: true },
   { label: "Restaurant Profile", to: BUSINESS_PROFILE, icon: StorefrontIcon },
   { label: "Branches", to: BUSINESS_BRANCHES, icon: BranchesIcon },
-  { label: "Categories", to: BUSINESS_CATEGORIES, icon: TagIcon, soon: true },
+  { label: "Categories", to: BUSINESS_CATEGORIES, icon: TagIcon },
   { label: "Products", to: BUSINESS_PRODUCTS, icon: PackageIcon, soon: true },
   { label: "Inventory", to: BUSINESS_INVENTORY, icon: InventoryIcon, soon: true },
   { label: "Orders", to: BUSINESS_ORDERS, icon: ReceiptIcon, soon: true },

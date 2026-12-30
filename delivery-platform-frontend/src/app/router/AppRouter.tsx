@@ -7,6 +7,7 @@ import CustomerLayout from "../../features/dashboard/components/CustomerLayout";
 import BusinessLayout from "../../features/dashboard/components/BusinessLayout";
 import Branches from "../../features/dashboard/pages/Branches";
 import BusinessOverview from "../../features/dashboard/pages/BusinessOverview";
+import Categories from "../../features/dashboard/pages/Categories";
 import BusinessPlaceholderPage from "../../features/dashboard/pages/BusinessPlaceholderPage";
 import BusinessProfile from "../../features/dashboard/pages/BusinessProfile";
 import Cart from "../../features/dashboard/pages/Cart";
@@ -20,7 +21,6 @@ import {
   PackageIcon,
   ReceiptIcon,
   SettingsIcon,
-  TagIcon,
 } from "../../components/common/Icons";
 import { DASHBOARD_PATHS, USER_ROLES } from "../../utils/roleRouting";
 
@@ -57,16 +57,7 @@ function AppRouter() {
           <Route index element={<BusinessOverview />} />
           <Route path="profile" element={<BusinessProfile />} />
           <Route path="branches" element={<Branches />} />
-          <Route
-            path="categories"
-            element={
-              <BusinessPlaceholderPage
-                title="Categories"
-                description="Organize your menu into categories customers can browse."
-                icon={TagIcon}
-              />
-            }
-          />
+          <Route path="categories" element={<Categories />} />
           <Route
             path="products"
             element={
