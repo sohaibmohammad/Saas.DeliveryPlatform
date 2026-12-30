@@ -1,8 +1,7 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import type { ReactNode } from "react";
 
 import { useAuth } from "../../../contexts/AuthContext";
-import { USER_ROLES } from "../../../utils/roleRouting";
 
 interface DashboardShellProps {
   title: string;
@@ -42,20 +41,6 @@ function DashboardShell({
           </Link>
 
           <div className="flex items-center gap-4">
-            {user?.role === USER_ROLES.BusinessOwner ? (
-              <NavLink
-                to="/dashboard/business/profile"
-                className={({ isActive }) =>
-                  `rounded-lg px-3 py-1.5 text-sm font-medium transition ${
-                    isActive
-                      ? "bg-indigo-50 text-indigo-700"
-                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                  }`
-                }
-              >
-                Business Profile
-              </NavLink>
-            ) : null}
             <span className="hidden rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 sm:inline-flex">
               {roleLabel}
             </span>

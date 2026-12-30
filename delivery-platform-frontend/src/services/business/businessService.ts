@@ -40,44 +40,16 @@ export interface BusinessIdResponse {
   id: string;
 }
 
-function isBusinessRecord(value: unknown): value is BusinessResponse {
-  if (typeof value !== "object" || value === null) return false;
-  const candidate = value as Record<string, unknown>;
-  return (
-    typeof candidate.id === "string" &&
-    typeof candidate.name === "string" &&
-    (candidate.description === null || typeof candidate.description === "string") &&
-    typeof candidate.businessType === "number" &&
-    typeof candidate.isActive === "boolean" &&
-    typeof candidate.createdAt === "string"
-  );
-}
-
-function normalizeBusinessList(data: unknown): BusinessResponse[] {
-  if (Array.isArray(data)) {
-    return data.filter(isBusinessRecord);
-  }
-  if (typeof data === "object" && data !== null) {
-    const payload = data as Record<string, unknown>;
-    if (Array.isArray(payload.items)) {
-      return payload.items.filter(isBusinessRecord);
-    }
-    if (isBusinessRecord(payload)) {
-      return [payload];
-    }
-  }
-  return [];
-}
-
 const businessService = {
   async getMyBusinesses(
     pageNumber = 1,
     pageSize = 10
   ): Promise<BusinessResponse[]> {
-    const response = await axiosInstance.get<unknown>("/Business/my", {
-      params: { pageNumber, pageSize },
-    });
-    return normalizeBusinessList(response.data);
+    const response = await axiosInstance.get<PagedBusinessResponse>(
+      "/Business/my",
+      { params: { pageNumber, pageSize } }
+    );
+    return response.data.items;
   },
 
   async createBusiness(

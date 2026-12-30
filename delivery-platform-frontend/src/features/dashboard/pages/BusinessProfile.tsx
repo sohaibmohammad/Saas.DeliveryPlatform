@@ -1,6 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
 
-import DashboardShell from "../components/DashboardShell";
 import businessService, {
   BUSINESS_TYPE,
   type BusinessResponse,
@@ -317,13 +316,16 @@ function BusinessProfile() {
   };
 
   return (
-    <DashboardShell
-      title="Business Profile"
-      description="Set up and manage your restaurant information and availability."
-      roleLabel="Business Owner"
-    >
-      <div className="space-y-6">
-        {feedback ? <FeedbackBanner feedback={feedback} /> : null}
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-extrabold tracking-tight text-navy-900">
+          Business Profile
+        </h1>
+        <p className="mt-1.5 text-sm text-navy-600">
+          Set up and manage your restaurant information and availability.
+        </p>
+      </div>
+      {feedback ? <FeedbackBanner feedback={feedback} /> : null}
 
         {isLoading ? (
           <section className="animate-pulse rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
@@ -483,8 +485,7 @@ function BusinessProfile() {
             </dl>
           </section>
         )}
-      </div>
-    </DashboardShell>
+    </div>
   );
 }
 
